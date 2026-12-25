@@ -1,0 +1,18 @@
+{
+  "name": "Everyday Utility Hub",
+  "short_name": "Utility Hub",
+  "description": "Free everyday calculators and practical tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#101827",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
