@@ -290,7 +290,7 @@ document.querySelectorAll('[data-key]').forEach(button => {
       input.value += key;
     }
 
-    input.focus();
+   
   });
 });
 
