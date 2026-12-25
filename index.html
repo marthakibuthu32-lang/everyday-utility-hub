@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
+  <meta name="theme-color" content="#103d2a">
   <meta name="description" content="Everyday Utility Hub — free everyday calculators and practical tools.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
@@ -14,11 +15,16 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="Everyday Utility Hub home">
       <span class="brand-mark">U</span>
-      <span><strong>Everyday Utility Hub</strong><small>Simple tools. One place.</small></span>
+      <span>
+        <strong>Everyday Utility Hub</strong>
+        <small>Simple tools. One place.</small>
+      </span>
     </a>
+
     <div class="top-actions">
       <span id="offline-status" class="status"><i></i> Ready</span>
       <button id="install-btn" class="button button-outline" hidden>Install app</button>
+      <button id="fullscreen-btn" class="button button-outline" type="button">Full screen</button>
     </div>
   </header>
 
@@ -27,103 +33,374 @@
       <div>
         <p class="eyebrow">YOUR EVERYDAY TOOLKIT</p>
         <h1>Get useful things<br><span>done simply.</span></h1>
-        <p class="intro">Quick calculations, conversions and practical tools — free to use, with your data kept on this device.</p>
+        <p class="intro">
+          Quick calculations, conversions and practical tools — free to use,
+          with your data kept on this device.
+        </p>
       </div>
-      <div class="welcome-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="tile-art">＋<br>÷<br>％</div></div>
+
+      <div class="welcome-art" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="tile-art">＋<br>÷<br>％</div>
+      </div>
     </section>
 
     <nav class="tool-nav" aria-label="Utility tools">
       <button class="nav-item active" data-tool="calculator">Calculator</button>
       <button class="nav-item" data-tool="converter">Converter</button>
       <button class="nav-item" data-tool="percentage">Percentage</button>
-      <button class="nav-item" data-tool="date">Date & time</button>
+      <button class="nav-item" data-tool="date">Date &amp; time</button>
       <button class="nav-item" data-tool="budget">Money</button>
       <button class="nav-item" data-tool="text">Text tools</button>
     </nav>
 
     <section class="content-grid">
       <div class="main-panel">
+
         <div class="panel-heading">
-          <div><p class="eyebrow" id="tool-kicker">QUICK MATH</p><h2 id="tool-title">Calculator</h2></div>
+          <div>
+            <p class="eyebrow" id="tool-kicker">QUICK MATH</p>
+            <h2 id="tool-title">Calculator</h2>
+          </div>
           <span class="tool-icon" id="tool-icon">＋</span>
         </div>
 
+        <!-- SCIENTIFIC CALCULATOR -->
         <section class="tool-view active" id="view-calculator">
-          <label for="calc-display">Expression</label>
-          <input id="calc-display" class="display-input" inputmode="decimal" placeholder="e.g. (2500 + 300) * 2" autocomplete="off">
-          <div class="quick-keys">
-            <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button><button data-key="/">÷</button>
-            <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="*">×</button>
-            <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="-">−</button>
-            <button data-key="0">0</button><button data-key=".">.</button><button data-key="(">(</button><button data-key=")">)</button>
-            <button data-key="+">+</button><button data-key="back">⌫</button><button data-key="clear">C</button><button class="key-equals" id="calculate-btn">=</button>
+
+          <div class="calculator-heading">
+            <div>
+              <p class="eyebrow">SCIENTIFIC CALCULATOR</p>
+              <h3>Advanced calculations</h3>
+            </div>
+            <div class="angle-control">
+              <label for="angle-mode">Angle mode</label>
+              <select id="angle-mode">
+                <option value="DEG">DEG</option>
+                <option value="RAD">RAD</option>
+              </select>
+            </div>
           </div>
-          <div class="result-box"><span>Result</span><strong id="calc-result">—</strong><button class="text-button" id="copy-result">Copy</button></div>
-          <div class="section-subhead"><h3>Recent calculations</h3><button class="text-button" id="clear-history">Clear history</button></div>
-          <ul id="calc-history" class="history-list"><li class="empty">Your recent calculations will appear here.</li></ul>
+
+          <label for="calc-display">Expression</label>
+          <input
+            id="calc-display"
+            class="display-input"
+            inputmode="decimal"
+            placeholder="Enter calculation..."
+            autocomplete="off"
+          >
+
+          <div class="quick-keys">
+            <button data-key="7">7</button>
+            <button data-key="8">8</button>
+            <button data-key="9">9</button>
+            <button data-key="/">÷</button>
+
+            <button data-key="4">4</button>
+            <button data-key="5">5</button>
+            <button data-key="6">6</button>
+            <button data-key="*">×</button>
+
+            <button data-key="1">1</button>
+            <button data-key="2">2</button>
+            <button data-key="3">3</button>
+            <button data-key="-">−</button>
+
+            <button data-key="0">0</button>
+            <button data-key=".">.</button>
+            <button data-key="(">(</button>
+            <button data-key=")">)</button>
+
+            <button data-key="+">+</button>
+            <button data-key="back">⌫</button>
+            <button data-key="clear">AC</button>
+            <button class="key-equals" id="calculate-btn">=</button>
+          </div>
+
+          <div class="scientific-panel">
+            <h3>Scientific functions</h3>
+
+            <div class="scientific-keys">
+              <button data-key="sin(">sin</button>
+              <button data-key="cos(">cos</button>
+              <button data-key="tan(">tan</button>
+              <button data-key="log(">log</button>
+
+              <button data-key="ln(">ln</button>
+              <button data-key="sqrt(">√</button>
+              <button data-key="^2">x²</button>
+              <button data-key="^">xʸ</button>
+
+              <button data-key="pi">π</button>
+              <button data-key="e">e</button>
+              <button data-key="!">x!</button>
+              <button data-key="Ans">Ans</button>
+
+              <button data-key="abs(">abs</button>
+              <button data-key="exp(">exp</button>
+              <button data-key="10^(">10ˣ</button>
+              <button data-key="1/">1/x</button>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <span>Result</span>
+            <strong id="calc-result">—</strong>
+            <button class="text-button" id="copy-result">Copy</button>
+          </div>
+
+          <div class="section-subhead">
+            <h3>Recent calculations</h3>
+            <button class="text-button" id="clear-history">Clear history</button>
+          </div>
+
+          <ul id="calc-history" class="history-list">
+            <li class="empty">Your recent calculations will appear here.</li>
+          </ul>
         </section>
 
+        <!-- UNIT CONVERTER -->
         <section class="tool-view" id="view-converter">
-          <div class="field-row"><div class="field"><label for="convert-value">Amount</label><input id="convert-value" type="number" value="1" step="any"></div>
-          <div class="field"><label for="convert-category">Category</label><select id="convert-category"><option value="length">Length</option><option value="weight">Weight</option><option value="volume">Volume</option><option value="temperature">Temperature</option></select></div></div>
-          <div class="field-row"><div class="field"><label for="convert-from">From</label><select id="convert-from"></select></div><div class="field"><label for="convert-to">To</label><select id="convert-to"></select></div></div>
-          <div class="result-box"><span>Converted result</span><strong id="convert-result">1 m</strong><button class="text-button" id="swap-units">Swap</button></div>
-          <p class="hint">Conversions use standard unit relationships. Temperature conversions use Celsius, Fahrenheit and Kelvin formulas.</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="convert-value">Amount</label>
+              <input id="convert-value" type="number" value="1" step="any">
+            </div>
+            <div class="field">
+              <label for="convert-category">Category</label>
+              <select id="convert-category">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="volume">Volume</option>
+                <option value="temperature">Temperature</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="convert-from">From</label>
+              <select id="convert-from"></select>
+            </div>
+            <div class="field">
+              <label for="convert-to">To</label>
+              <select id="convert-to"></select>
+            </div>
+          </div>
+
+          <div class="result-box">
+            <span>Converted result</span>
+            <strong id="convert-result">1 m</strong>
+            <button class="text-button" id="swap-units">Swap</button>
+          </div>
+
+          <p class="hint">
+            Conversions use standard unit relationships.
+            Temperature conversions use Celsius, Fahrenheit and Kelvin formulas.
+          </p>
         </section>
 
+        <!-- PERCENTAGE CALCULATOR -->
         <section class="tool-view" id="view-percentage">
-          <div class="field"><label for="percent-base">What is this percentage of?</label><input id="percent-base" type="number" value="2500" step="any"></div>
-          <div class="field"><label for="percent-rate">Percentage (%)</label><input id="percent-rate" type="number" value="15" step="any"></div>
-          <div class="result-box"><span>Percentage value</span><strong id="percent-result">375</strong></div>
+          <div class="field">
+            <label for="percent-base">What is this percentage of?</label>
+            <input id="percent-base" type="number" value="2500" step="any">
+          </div>
+
+          <div class="field">
+            <label for="percent-rate">Percentage (%)</label>
+            <input id="percent-rate" type="number" value="15" step="any">
+          </div>
+
+          <div class="result-box">
+            <span>Percentage value</span>
+            <strong id="percent-result">375</strong>
+          </div>
+
           <div class="divider"></div>
+
           <h3>Discount calculator</h3>
-          <div class="field-row"><div class="field"><label for="discount-price">Original price (KSh)</label><input id="discount-price" type="number" value="3000"></div><div class="field"><label for="discount-rate">Discount (%)</label><input id="discount-rate" type="number" value="10"></div></div>
-          <div class="result-box"><span>Price after discount</span><strong id="discount-result">KSh 2,700.00</strong></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="discount-price">Original price (KSh)</label>
+              <input id="discount-price" type="number" value="3000">
+            </div>
+            <div class="field">
+              <label for="discount-rate">Discount (%)</label>
+              <input id="discount-rate" type="number" value="10">
+            </div>
+          </div>
+
+          <div class="result-box">
+            <span>Price after discount</span>
+            <strong id="discount-result">KSh 2,700.00</strong>
+          </div>
         </section>
 
+        <!-- DATE CALCULATOR -->
         <section class="tool-view" id="view-date">
           <h3>Days between dates</h3>
-          <div class="field-row"><div class="field"><label for="date-start">Start date</label><input id="date-start" type="date"></div><div class="field"><label for="date-end">End date</label><input id="date-end" type="date"></div></div>
-          <div class="result-box"><span>Difference</span><strong id="date-diff">Choose two dates</strong></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="date-start">Start date</label>
+              <input id="date-start" type="date">
+            </div>
+            <div class="field">
+              <label for="date-end">End date</label>
+              <input id="date-end" type="date">
+            </div>
+          </div>
+
+          <div class="result-box">
+            <span>Difference</span>
+            <strong id="date-diff">Choose two dates</strong>
+          </div>
+
           <div class="divider"></div>
+
           <h3>Add or subtract days</h3>
-          <div class="field-row"><div class="field"><label for="date-base">Starting date</label><input id="date-base" type="date"></div><div class="field"><label for="date-days">Number of days</label><input id="date-days" type="number" value="30"></div></div>
-          <div class="result-box"><span>New date</span><strong id="date-added">—</strong></div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="date-base">Starting date</label>
+              <input id="date-base" type="date">
+            </div>
+            <div class="field">
+              <label for="date-days">Number of days</label>
+              <input id="date-days" type="number" value="30">
+            </div>
+          </div>
+
+          <div class="result-box">
+            <span>New date</span>
+            <strong id="date-added">—</strong>
+          </div>
+
           <p class="hint" id="live-clock"></p>
         </section>
 
+        <!-- MONEY AND BUDGET -->
         <section class="tool-view" id="view-budget">
-          <p class="hint">A simple local budget calculator. Entries stay in this browser and are not sent to a server.</p>
-          <div class="field-row"><div class="field"><label for="budget-income">Income (KSh)</label><input id="budget-income" type="number" min="0" value="30000"></div><div class="field"><label for="budget-expenses">Expenses (KSh)</label><input id="budget-expenses" type="number" min="0" value="12000"></div></div>
-          <div class="result-box"><span>Balance</span><strong id="budget-balance">KSh 18,000.00</strong></div>
-          <div class="field"><label for="expense-name">Expense description</label><input id="expense-name" maxlength="60" placeholder="e.g. Transport"></div>
-          <div class="field-row"><div class="field"><label for="expense-amount">Amount (KSh)</label><input id="expense-amount" type="number" min="0" step="0.01" placeholder="0.00"></div><button id="add-expense" class="button button-primary align-end">Add expense</button></div>
-          <div class="section-subhead"><h3>Expense list</h3><button id="clear-expenses" class="text-button">Clear list</button></div>
-          <ul id="expense-list" class="history-list"><li class="empty">No expenses added yet.</li></ul>
+          <p class="hint">
+            A simple local budget calculator. Entries stay in this browser
+            and are not sent to a server.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="budget-income">Income (KSh)</label>
+              <input id="budget-income" type="number" min="0" value="30000">
+            </div>
+            <div class="field">
+              <label for="budget-expenses">Expenses (KSh)</label>
+              <input id="budget-expenses" type="number" min="0" value="12000">
+            </div>
+          </div>
+
+          <div class="result-box">
+            <span>Balance</span>
+            <strong id="budget-balance">KSh 18,000.00</strong>
+          </div>
+
+          <div class="field">
+            <label for="expense-name">Expense description</label>
+            <input id="expense-name" maxlength="60" placeholder="e.g. Transport">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="expense-amount">Amount (KSh)</label>
+              <input id="expense-amount" type="number" min="0" step="0.01" placeholder="0.00">
+            </div>
+            <button id="add-expense" class="button button-primary align-end">
+              Add expense
+            </button>
+          </div>
+
+          <div class="section-subhead">
+            <h3>Expense list</h3>
+            <button id="clear-expenses" class="text-button">Clear list</button>
+          </div>
+
+          <ul id="expense-list" class="history-list">
+            <li class="empty">No expenses added yet.</li>
+          </ul>
         </section>
 
+        <!-- TEXT TOOLS -->
         <section class="tool-view" id="view-text">
-          <div class="field"><label for="text-input">Enter or paste your text</label><textarea id="text-input" rows="8" placeholder="Start typing or paste text here..."></textarea></div>
-          <div class="stats-grid"><div class="stat"><strong id="word-count">0</strong><span>Words</span></div><div class="stat"><strong id="char-count">0</strong><span>Characters</span></div><div class="stat"><strong id="char-no-space">0</strong><span>Without spaces</span></div><div class="stat"><strong id="line-count">0</strong><span>Lines</span></div></div>
-          <div class="button-row"><button class="button button-outline" id="copy-text">Copy text</button><button class="button button-outline" id="clear-text">Clear</button><button class="button button-primary" id="upper-text">UPPERCASE</button></div>
+          <div class="field">
+            <label for="text-input">Enter or paste your text</label>
+            <textarea id="text-input" rows="8" placeholder="Start typing or paste text here..."></textarea>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat">
+              <strong id="word-count">0</strong>
+              <span>Words</span>
+            </div>
+            <div class="stat">
+              <strong id="char-count">0</strong>
+              <span>Characters</span>
+            </div>
+            <div class="stat">
+              <strong id="char-no-space">0</strong>
+              <span>Without spaces</span>
+            </div>
+            <div class="stat">
+              <strong id="line-count">0</strong>
+              <span>Lines</span>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="button button-outline" id="copy-text">Copy text</button>
+            <button class="button button-outline" id="clear-text">Clear</button>
+            <button class="button button-primary" id="upper-text">UPPERCASE</button>
+          </div>
         </section>
       </div>
 
+      <!-- SIDE INFORMATION -->
       <aside class="side-panel">
         <div class="side-card">
-          <p class="eyebrow">LOCAL TIME</p><div class="clock" id="side-clock">--:--</div><div class="muted" id="side-date">Loading date…</div>
+          <p class="eyebrow">LOCAL TIME</p>
+          <div class="clock" id="side-clock">--:--</div>
+          <div class="muted" id="side-date">Loading date…</div>
         </div>
+
         <div class="side-card tips-card">
-          <span class="tip-icon">✦</span><p class="eyebrow">GOOD TO KNOW</p>
+          <span class="tip-icon">✦</span>
+          <p class="eyebrow">GOOD TO KNOW</p>
           <h3>Designed for everyday use.</h3>
-          <p>Tools work on your device. Budget entries and calculation history are saved locally in this browser.</p>
+          <p>
+            Tools work on your device. Budget entries and calculation history
+            are saved locally in this browser.
+          </p>
         </div>
-        <div class="side-card privacy-card"><span class="privacy-dot"></span><div><strong>Your data stays local</strong><p>No account or sign-in required.</p></div></div>
+
+        <div class="side-card privacy-card">
+          <span class="privacy-dot"></span>
+          <div>
+            <strong>Your data stays local</strong>
+            <p>No account or sign-in required.</p>
+          </div>
+        </div>
       </aside>
     </section>
-    <footer><span>Everyday Utility Hub <span id="year"></span></span><span>Independent project · Free tools</span></footer>
+
+    <footer>
+      <span>Everyday Utility Hub <span id="year"></span></span>
+      <span>Independent project · Free tools</span>
+    </footer>
   </main>
+
   <div id="toast" role="status" aria-live="polite"></div>
+
   <script src="./app.js"></script>
 </body>
 </html>
